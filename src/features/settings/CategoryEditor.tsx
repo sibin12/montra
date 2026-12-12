@@ -70,11 +70,11 @@ export function CategoryEditor({ open, onClose, category, fixedType, onSaved }: 
       initialFocusRef={nameRef}
     >
       <form onSubmit={submit} noValidate className="space-y-5">
-        <div className="flex items-center gap-3 rounded-2xl bg-stone-50 p-3 dark:bg-stone-950">
+        <div className="flex items-center gap-3 rounded-2xl bg-zinc-950/[0.03] p-3 dark:bg-black/20">
           <CategoryIcon category={{ icon, color }} size="lg" />
           <div className="min-w-0">
             <p className="truncate font-medium">{name.trim() || 'Category name'}</p>
-            <p className="text-sm text-stone-500 capitalize">{type}</p>
+            <p className="text-sm text-zinc-500 capitalize">{type}</p>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ export function CategoryEditor({ open, onClose, category, fixedType, onSaved }: 
         </Field>
 
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-300">Colour</legend>
+          <legend className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Colour</legend>
           <div className="flex flex-wrap gap-2">
             {PALETTE.map((p) => (
               <button
@@ -119,8 +119,8 @@ export function CategoryEditor({ open, onClose, category, fixedType, onSaved }: 
                 aria-pressed={color === p.key}
                 onClick={() => setColor(p.key)}
                 className={cn(
-                  'size-8 rounded-full ring-offset-2 transition-shadow ring-offset-white dark:ring-offset-stone-900',
-                  color === p.key ? 'ring-2 ring-stone-900 dark:ring-stone-100' : '',
+                  'size-8 rounded-full ring-offset-2 transition-shadow ring-offset-white dark:ring-offset-zinc-900',
+                  color === p.key ? 'ring-2 ring-zinc-900 dark:ring-zinc-100' : '',
                 )}
                 style={{ backgroundColor: p.hex }}
               />
@@ -129,7 +129,7 @@ export function CategoryEditor({ open, onClose, category, fixedType, onSaved }: 
         </fieldset>
 
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-300">Icon</legend>
+          <legend className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Icon</legend>
           <div className="grid grid-cols-7 gap-1.5 sm:grid-cols-9">
             {Object.entries(CATEGORY_ICONS).map(([key, Icon]) => (
               <button
@@ -141,8 +141,8 @@ export function CategoryEditor({ open, onClose, category, fixedType, onSaved }: 
                 className={cn(
                   'flex aspect-square items-center justify-center rounded-xl transition-colors',
                   icon === key
-                    ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
-                    : 'text-stone-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800',
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                    : 'text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.05]',
                 )}
               >
                 <Icon className="size-[18px]" />

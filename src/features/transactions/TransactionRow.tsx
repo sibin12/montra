@@ -21,13 +21,13 @@ export function TransactionRow({ tx, category, onOpen, showDate = false }: Trans
     <button
       type="button"
       onClick={() => onOpen(tx)}
-      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-stone-50 focus-visible:bg-stone-50 dark:hover:bg-stone-800/60 dark:focus-visible:bg-stone-800/60"
+      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-zinc-950/[0.03] focus-visible:bg-zinc-950/[0.03] dark:hover:bg-white/[0.05] dark:focus-visible:bg-white/[0.05]"
       aria-label={`${title}, ${tx.type} ${formatMoney(tx.amount)}. Edit`}
     >
       <CategoryIcon category={category} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-medium text-stone-900 dark:text-stone-100">{title}</span>
-        <span className="block truncate text-[13px] text-stone-500 dark:text-stone-400">
+        <span className="block truncate text-[15px] font-medium text-zinc-900 dark:text-zinc-100">{title}</span>
+        <span className="block truncate text-[13px] text-zinc-500 dark:text-zinc-400">
           {meta}
           {category?.archived ? ' · archived' : ''}
         </span>

@@ -21,7 +21,7 @@ import { MonthSwitcher } from '@/components/layout/MonthSwitcher';
 import { cn } from '@/components/ui/cn';
 
 const LEVEL_TEXT: Record<BudgetStatus['level'], string> = {
-  ok: 'text-stone-500 dark:text-stone-400',
+  ok: 'text-zinc-500 dark:text-zinc-400',
   warning: 'text-amber-700 dark:text-amber-400',
   over: 'text-rose-600 dark:text-rose-400',
 };
@@ -77,7 +77,7 @@ export function BudgetsPage() {
             <Card className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-sm font-medium text-stone-500 dark:text-stone-400">Monthly budget</p>
+                  <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Monthly budget</p>
                   <p className="mt-1 text-3xl font-semibold tracking-tight tabular">
                     {formatMoney(Math.abs(data.overall.remaining))}
                     <span className={cn('ml-2 text-base font-medium', LEVEL_TEXT[data.overall.level])}>
@@ -93,20 +93,20 @@ export function BudgetsPage() {
                 </IconButton>
               </div>
               <ProgressBar ratio={data.overall.ratio} level={data.overall.level} label="Monthly budget used" className="mt-4 h-2.5" />
-              <div className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-stone-500 dark:text-stone-400">
+              <div className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
                 <span>
-                  <span className="font-medium text-stone-800 tabular dark:text-stone-200">{formatMoney(data.overall.spent)}</span> spent of{' '}
+                  <span className="font-medium text-zinc-800 tabular dark:text-zinc-200">{formatMoney(data.overall.spent)}</span> spent of{' '}
                   {formatMoney(data.overall.limit)} ({percent(data.overall.spent, data.overall.limit)}%)
                 </span>
                 {isCurrent && data.overall.remaining > 0 && daysLeft > 0 && (
                   <span>
-                    About <span className="font-medium text-stone-800 tabular dark:text-stone-200">{formatMoney(Math.floor(data.overall.remaining / daysLeft / 100) * 100)}</span>{' '}
+                    About <span className="font-medium text-zinc-800 tabular dark:text-zinc-200">{formatMoney(Math.floor(data.overall.remaining / daysLeft / 100) * 100)}</span>{' '}
                     a day for {daysLeft} day{daysLeft === 1 ? '' : 's'}
                   </span>
                 )}
               </div>
               {data.sumOfCategoryLimits > data.overall.limit && (
-                <p className="mt-3 rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-500 dark:bg-stone-950 dark:text-stone-400">
+                <p className="mt-3 rounded-lg bg-zinc-950/[0.03] px-3 py-2 text-xs text-zinc-500 dark:bg-black/20 dark:text-zinc-400">
                   Your category budgets add up to {formatMoney(data.sumOfCategoryLimits)}, more than the monthly budget.
                 </p>
               )}
@@ -142,7 +142,7 @@ export function BudgetsPage() {
                 For example, cap Food &amp; Dining at ₹8,000 a month.
               </EmptyState>
             ) : (
-              <ul className="divide-y divide-stone-100 px-5 pt-2 pb-2 dark:divide-stone-800">
+              <ul className="divide-y divide-zinc-950/[0.05] px-5 pt-2 pb-2 dark:divide-white/[0.06]">
                 {data.byCategory.map((s) => {
                   const c = data.categoryMap.get(s.categoryId);
                   return (
@@ -156,7 +156,7 @@ export function BudgetsPage() {
                           </span>
                         </div>
                         <ProgressBar ratio={s.ratio} level={s.level} label={`${c?.name ?? 'Category'} budget used`} className="mt-2" />
-                        <p className="mt-1.5 text-xs text-stone-500 tabular dark:text-stone-400">
+                        <p className="mt-1.5 text-xs text-zinc-500 tabular dark:text-zinc-400">
                           {formatMoney(s.spent)} of {formatMoney(s.limit)}
                         </p>
                       </div>
@@ -295,7 +295,7 @@ function BudgetForm({
   }
 
   if (!isOverall && choosable.length === 0) {
-    return <p className="pb-2 text-sm text-stone-500">Every expense category already has a budget.</p>;
+    return <p className="pb-2 text-sm text-zinc-500">Every expense category already has a budget.</p>;
   }
 
   return (

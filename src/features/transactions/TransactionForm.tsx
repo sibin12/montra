@@ -140,11 +140,11 @@ export function TransactionForm({
         </label>
         <div
           className={cn(
-            'flex items-baseline gap-1 rounded-2xl border bg-stone-50 px-4 py-3 transition-colors focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/15 dark:bg-stone-950',
-            errors.amount ? 'border-rose-400' : 'border-stone-200 dark:border-stone-700',
+            'flex items-baseline gap-1 rounded-2xl border bg-zinc-950/[0.03] px-4 py-3 transition-colors focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/15 dark:bg-black/20',
+            errors.amount ? 'border-rose-400' : 'border-zinc-950/[0.08] dark:border-white/10',
           )}
         >
-          <span className="text-2xl font-medium text-stone-400">₹</span>
+          <span className="text-2xl font-medium text-zinc-400">₹</span>
           <input
             ref={amountRef}
             id="amount"
@@ -160,7 +160,7 @@ export function TransactionForm({
             }}
             aria-invalid={Boolean(errors.amount)}
             aria-describedby={errors.amount ? 'amount-error' : undefined}
-            className="w-full min-w-0 bg-transparent text-4xl font-semibold tracking-tight tabular text-stone-900 placeholder:text-stone-300 focus:outline-none dark:text-stone-100 dark:placeholder:text-stone-600"
+            className="w-full min-w-0 bg-transparent text-4xl font-semibold tracking-tight tabular text-zinc-900 placeholder:text-zinc-300 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-600"
           />
         </div>
         {errors.amount && (
@@ -171,7 +171,7 @@ export function TransactionForm({
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-300">Category</legend>
+        <legend className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Category</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {visibleCategories.map((c) => {
             const active = c.id === categoryId;
@@ -185,10 +185,10 @@ export function TransactionForm({
                   setErrors((x) => ({ ...x, categoryId: undefined }));
                 }}
                 className={cn(
-                  'flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2 text-center text-xs leading-tight font-medium transition-all',
+                  'flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-2xl border px-1.5 py-2 text-center text-xs leading-tight font-medium transition-all',
                   active
-                    ? 'border-stone-900 bg-stone-900/[0.03] text-stone-900 ring-1 ring-stone-900 dark:border-stone-100 dark:bg-white/5 dark:text-stone-100 dark:ring-stone-100'
-                    : 'border-stone-200 text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:text-stone-400 dark:hover:border-stone-700 dark:hover:bg-stone-800/50',
+                    ? 'border-brand-500/50 bg-brand-500/[0.07] text-zinc-900 ring-1 ring-brand-500/40 dark:border-brand-400/40 dark:bg-brand-400/10 dark:text-white dark:ring-brand-400/30'
+                    : 'border-zinc-950/[0.07] bg-white/50 text-zinc-600 hover:border-zinc-950/15 hover:bg-white dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/15 dark:hover:bg-white/[0.05]',
                 )}
               >
                 <CategoryIcon category={c} size="sm" />
@@ -199,7 +199,7 @@ export function TransactionForm({
           <button
             type="button"
             onClick={() => setCreatingCategory(true)}
-            className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-stone-300 px-1.5 py-2 text-xs font-medium text-stone-500 hover:border-stone-400 hover:text-stone-800 dark:border-stone-700 dark:text-stone-400 dark:hover:text-stone-200"
+            className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-300 px-1.5 py-2 text-xs font-medium text-zinc-500 hover:border-zinc-400 hover:text-zinc-800 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-200"
           >
             <Plus className="size-4" aria-hidden />
             New
@@ -213,7 +213,7 @@ export function TransactionForm({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-300">Date</legend>
+        <legend className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Date</legend>
         <div className="flex flex-wrap items-center gap-2">
           {[
             { value: today, label: 'Today' },
@@ -231,10 +231,10 @@ export function TransactionForm({
             min="2000-01-01"
             onChange={(e) => setDate(e.target.value)}
             className={cn(
-              'h-9 rounded-full border bg-white px-3 text-sm text-stone-700 focus:border-brand-500 focus:outline-none dark:bg-stone-900 dark:text-stone-200',
+              'h-9 rounded-full border bg-white/70 px-3 text-sm text-zinc-700 focus:border-brand-500 focus:outline-none dark:bg-zinc-900 dark:text-zinc-200',
               date !== today && date !== yesterday
-                ? 'border-stone-900 ring-1 ring-stone-900 dark:border-stone-100 dark:ring-stone-100'
-                : 'border-stone-200 dark:border-stone-700',
+                ? 'border-zinc-900 ring-1 ring-zinc-900 dark:border-zinc-100 dark:ring-zinc-100'
+                : 'border-zinc-950/[0.08] dark:border-white/10',
             )}
           />
         </div>
@@ -246,7 +246,7 @@ export function TransactionForm({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-stone-700 dark:text-stone-300">Paid with</legend>
+        <legend className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Paid with</legend>
         <div className="flex flex-wrap gap-2">
           {PAYMENT_METHODS.map((m) => (
             <Chip key={m} active={paymentMethod === m} onClick={() => setPaymentMethod(m)}>
@@ -279,11 +279,11 @@ export function TransactionForm({
         className={cn(
           'flex gap-2 pt-1',
           stickyActions &&
-            'sticky -bottom-5 -mx-5 -mb-5 border-t border-stone-100 bg-white px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] dark:border-stone-800 dark:bg-stone-900',
+            'sticky -bottom-5 -mx-5 -mb-5 border-t border-zinc-950/[0.06] bg-white/95 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:-mx-6 sm:px-6 dark:border-white/[0.07] dark:bg-zinc-900/95',
         )}
       >
         {secondaryAction}
-        <Button type="submit" variant="primary" size="lg" className="min-w-0 flex-1" loading={saving}>
+        <Button type="submit" variant={existing ? 'primary' : 'brand'} size="lg" className="min-w-0 flex-1" loading={saving}>
           {existing ? 'Save changes' : `Add ${type}`}
         </Button>
       </div>
@@ -311,8 +311,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       className={cn(
         'h-9 rounded-full border px-3.5 text-sm font-medium transition-colors',
         active
-          ? 'border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900'
-          : 'border-stone-200 text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800',
+          ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+          : 'border-zinc-950/[0.08] text-zinc-600 hover:bg-zinc-950/[0.03] dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/[0.05]',
       )}
     >
       {children}

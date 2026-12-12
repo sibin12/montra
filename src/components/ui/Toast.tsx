@@ -47,7 +47,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-4 lg:bottom-6"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-4 lg:bottom-6"
         aria-live="polite"
         role="status"
       >
@@ -55,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              'pointer-events-auto flex w-full max-w-sm animate-toast-in items-center gap-3 rounded-2xl bg-stone-900 py-3 pr-2 pl-4 text-sm text-white shadow-lg ring-1 ring-white/10 dark:bg-stone-800',
+              'pointer-events-auto flex w-full max-w-sm animate-toast-in items-center gap-3 rounded-2xl border border-white/10 bg-zinc-900/90 py-3 pr-2 pl-4 text-sm text-white shadow-float backdrop-blur-xl dark:bg-zinc-800/90',
             )}
           >
             {ICONS[t.tone ?? 'success']}
@@ -75,7 +75,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               aria-label="Dismiss"
-              className="rounded-lg p-1.5 text-stone-400 hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
               onClick={() => dismiss(t.id)}
             >
               <X className="size-4" />

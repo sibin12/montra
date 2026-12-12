@@ -21,7 +21,7 @@ export const PALETTE: PaletteEntry[] = [
   { key: 'orange', label: 'Orange', hex: '#ea580c', tile: 'bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300' },
   { key: 'amber', label: 'Amber', hex: '#d97706', tile: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' },
   { key: 'lime', label: 'Lime', hex: '#65a30d', tile: 'bg-lime-50 text-lime-700 dark:bg-lime-500/15 dark:text-lime-300' },
-  { key: 'stone', label: 'Stone', hex: '#78716c', tile: 'bg-stone-100 text-stone-700 dark:bg-stone-500/20 dark:text-stone-300' },
+  { key: 'stone', label: 'Graphite', hex: '#71717a', tile: 'bg-zinc-100 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-300' },
 ];
 
 const BY_KEY = new Map(PALETTE.map((p) => [p.key, p]));

@@ -56,11 +56,11 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           </div>
         }
       >
-        <div className="space-y-4 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300">
+        <div className="space-y-4 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
           <div>{options?.message}</div>
           {options?.typeToConfirm && (
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+              <span className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Type <strong className="font-semibold">{options.typeToConfirm}</strong> to confirm
               </span>
               <TextInput

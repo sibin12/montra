@@ -88,9 +88,9 @@ export function CategoryManager() {
       ) : (
         <ul className="px-3 pt-2 pb-3">
           {list.map((c) => (
-            <li key={c.id} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-stone-50 dark:hover:bg-stone-800/50">
+            <li key={c.id} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-zinc-950/[0.03] dark:hover:bg-white/[0.05]">
               <CategoryIcon category={c} size="sm" className={c.archived ? 'opacity-50' : undefined} />
-              <span className={`min-w-0 flex-1 truncate text-sm font-medium ${c.archived ? 'text-stone-400' : ''}`}>
+              <span className={`min-w-0 flex-1 truncate text-sm font-medium ${c.archived ? 'text-zinc-400' : ''}`}>
                 {c.name}
                 {c.archived && <span className="ml-2 text-xs font-normal">Archived</span>}
               </span>

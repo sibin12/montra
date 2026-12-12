@@ -36,6 +36,14 @@ npm run preview    # serve dist/ locally (service worker active)
 - Light, dark and system themes. Installable and fully offline after the first load.
 - Clearly labelled demo mode with six months of sample data, stored in a **separate database** that is deleted on exit.
 
+## Design system
+
+- **Tokens** live in `src/index.css` (`@theme`): brand emerald → cyan gradient, zinc neutrals, card/sheet radii, layered `shadow-soft` / `shadow-elevated` / `shadow-float` / `shadow-glow`, and utilities `glass`, `surface-ink`, `bg-brand-gradient`, `text-brand-gradient`.
+- **Surfaces:** `Card` variants `surface` (translucent elevated panel), `ink` (dark lit hero) and `inset`. Frosted `glass` is reserved for floating chrome (sidebar, header, tab bar, sheets) so scrolling stays smooth on phones.
+- **Buttons:** `primary` (ink), `brand` (gradient, one key action per screen), `secondary`, `ghost`, `on-ink`, `danger`.
+- **Type:** Inter variable, bundled locally (Latin + Latin Extended for ₹) and precached for offline use.
+- **Icon:** the M monogram in `public/favicon.svg` / `components/brand/MontraMark.tsx`; PNG app icons are rendered by `python3 scripts/generate-icons.py` (Pillow) from the same geometry.
+
 ## Architecture
 
 ```

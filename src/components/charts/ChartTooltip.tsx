@@ -7,6 +7,13 @@ interface Row {
   dataKey?: string | number;
 }
 
+/** Series drawn with gradients report `url(#…)` as their colour; use the solid theme colour instead. */
+function dotColor(row: Row): string | undefined {
+  if (row.dataKey === 'income') return 'var(--chart-income)';
+  if (row.dataKey === 'expense') return 'var(--chart-expense)';
+  return row.color;
+}
+
 /** Shared tooltip body for Recharts charts (amounts in paise). */
 export function ChartTooltip({
   active,
@@ -21,17 +28,17 @@ export function ChartTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-stone-700 dark:bg-stone-900">
+    <div className="rounded-xl border border-zinc-950/[0.06] bg-white/90 px-3 py-2 text-xs shadow-elevated backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/90">
       {label !== undefined && (
-        <p className="mb-1 font-semibold text-stone-900 dark:text-stone-100">
+        <p className="mb-1 font-semibold text-zinc-900 dark:text-zinc-100">
           {labelFormatter ? labelFormatter(String(label)) : String(label)}
         </p>
       )}
       {payload.map((row) => (
-        <p key={String(row.dataKey ?? row.name)} className="flex items-center gap-2 text-stone-600 dark:text-stone-300">
-          <span className="size-2 rounded-full" style={{ background: row.color }} aria-hidden />
+        <p key={String(row.dataKey ?? row.name)} className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+          <span className="size-2 rounded-full" style={{ background: dotColor(row) }} aria-hidden />
           <span className="capitalize">{row.name}</span>
-          <span className="ml-auto pl-3 font-semibold tabular text-stone-900 dark:text-stone-100">
+          <span className="ml-auto pl-3 font-semibold tabular text-zinc-900 dark:text-zinc-100">
             {formatMoney(Number(row.value ?? 0))}
           </span>
         </p>

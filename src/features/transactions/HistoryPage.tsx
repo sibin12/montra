@@ -91,7 +91,7 @@ export function HistoryPage() {
 
       <div className="mb-4 flex gap-2">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-stone-400" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-400" aria-hidden />
           <TextInput
             type="search"
             aria-label="Search transactions"
@@ -111,7 +111,7 @@ export function HistoryPage() {
         >
           <span className="hidden sm:inline">Filters</span>
           {activeFilterCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-stone-900 text-[11px] font-semibold text-white dark:bg-stone-100 dark:text-stone-900">
+            <span className="flex size-5 items-center justify-center rounded-full bg-zinc-900 text-[11px] font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
               {activeFilterCount}
             </span>
           )}
@@ -164,12 +164,12 @@ export function HistoryPage() {
         </Card>
       ) : (
         <>
-          <div className="mb-2 flex items-center justify-between px-1 text-sm text-stone-500 dark:text-stone-400">
+          <div className="mb-2 flex items-center justify-between px-1 text-sm text-zinc-500 dark:text-zinc-400">
             <span>
               {results.length} transaction{results.length === 1 ? '' : 's'}
               {!isDefaultQuery(query) && ' match'}
             </span>
-            <button type="button" onClick={exportCsv} className="flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100">
+            <button type="button" onClick={exportCsv} className="flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100">
               <Download className="size-4" aria-hidden /> CSV
             </button>
           </div>
@@ -178,8 +178,8 @@ export function HistoryPage() {
               {groups.map((g) => (
                 <section key={g.date} aria-label={formatDayHeading(g.date)}>
                   <div className="mb-1 flex items-baseline justify-between px-3 text-[13px]">
-                    <h2 className="font-semibold text-stone-700 dark:text-stone-300">{formatDayHeading(g.date)}</h2>
-                    <span className="text-stone-500 tabular dark:text-stone-400">
+                    <h2 className="font-semibold text-zinc-700 dark:text-zinc-300">{formatDayHeading(g.date)}</h2>
+                    <span className="text-zinc-500 tabular dark:text-zinc-400">
                       {g.expense > 0 && <>−{formatMoney(g.expense)}</>}
                       {g.expense > 0 && g.income > 0 && ' · '}
                       {g.income > 0 && <span className="text-brand-700 dark:text-brand-400">+{formatMoney(g.income)}</span>}
@@ -208,8 +208,8 @@ export function HistoryPage() {
 
 function Total({ label, value, className }: { label: string; value: number; className?: string }) {
   return (
-    <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-stone-200/80 dark:bg-stone-900 dark:ring-stone-800">
-      <p className="text-[11px] font-medium tracking-wide text-stone-500 uppercase dark:text-stone-400">{label}</p>
+    <div className="rounded-2xl border border-zinc-950/[0.05] bg-white/80 px-2 py-3 shadow-soft dark:border-white/[0.06] dark:bg-zinc-900/60 dark:shadow-none">
+      <p className="text-[11px] font-medium tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{label}</p>
       <p className={cn('mt-0.5 text-[15px] font-semibold tabular', className)}>{formatMoney(value)}</p>
     </div>
   );
@@ -233,7 +233,7 @@ function FilterPanel({
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div className="sm:col-span-2 lg:col-span-4">
-        <span className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">Type</span>
+        <span className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">Type</span>
         <Segmented
           label="Type"
           value={query.type}

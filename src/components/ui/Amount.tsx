@@ -8,7 +8,7 @@ export function Amount({ paise, type, className }: { paise: number; type: Transa
     <span
       className={cn(
         'font-semibold tabular whitespace-nowrap',
-        type === 'income' ? 'text-brand-700 dark:text-brand-400' : 'text-stone-900 dark:text-stone-100',
+        type === 'income' ? 'text-brand-700 dark:text-brand-400' : 'text-zinc-900 dark:text-zinc-100',
         className,
       )}
     >

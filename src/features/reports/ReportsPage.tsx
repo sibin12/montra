@@ -161,11 +161,11 @@ export function ReportsPage() {
             <SummaryTile label="Spent" value={report.totals.expense} previous={report.previousTotals.expense} prevName={prevName} lowerIsBetter />
             <SummaryTile label="Earned" value={report.totals.income} previous={report.previousTotals.income} prevName={prevName} />
             <Card className="p-5">
-              <p className="text-sm font-medium text-stone-500 dark:text-stone-400">Saved</p>
+              <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Saved</p>
               <p className={cn('mt-1 text-2xl font-semibold tracking-tight tabular', report.totals.balance < 0 && 'text-rose-600 dark:text-rose-400')}>
                 {formatMoney(report.totals.balance)}
               </p>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                 {report.totals.income > 0
                   ? `Savings rate ${percent(Math.max(report.totals.balance, 0), report.totals.income)}%`
                   : 'No income recorded in this period'}
@@ -207,7 +207,7 @@ export function ReportsPage() {
                     <CardHeader title="Biggest expenses" />
                     <div className="px-2 pt-2 pb-2">
                       {report.top.length === 0 ? (
-                        <p className="px-3 pb-4 text-sm text-stone-500">No expenses in this period.</p>
+                        <p className="px-3 pb-4 text-sm text-zinc-500">No expenses in this period.</p>
                       ) : (
                         report.top.map((t: Transaction) => (
                           <TransactionRow key={t.id} tx={t} category={categories.get(t.categoryId)} onOpen={editor.openEdit} showDate />
@@ -224,9 +224,9 @@ export function ReportsPage() {
                           .map((m) => (
                             <li key={m.method} className="flex items-center gap-3 text-sm">
                               <span className="w-12 font-medium">{PAYMENT_LABELS[m.method]}</span>
-                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
+                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                 <div
-                                  className="h-full rounded-full bg-stone-800 dark:bg-stone-300"
+                                  className="h-full rounded-full bg-zinc-800 dark:bg-zinc-300"
                                   style={{ width: `${Math.max(2, (m.total / report.totals.expense) * 100)}%` }}
                                 />
                               </div>
@@ -250,7 +250,7 @@ export function ReportsPage() {
                           <CategoryIcon category={c} size="sm" />
                           <span className="min-w-0 flex-1 truncate text-sm font-medium">{c?.name ?? 'Unknown'}</span>
                           <span className="text-sm font-semibold text-brand-700 tabular dark:text-brand-400">{formatMoney(r.total)}</span>
-                          <span className="w-9 text-right text-xs text-stone-400 tabular">{Math.round(r.share * 100)}%</span>
+                          <span className="w-9 text-right text-xs text-zinc-400 tabular">{Math.round(r.share * 100)}%</span>
                         </li>
                       );
                     })}
@@ -296,9 +296,9 @@ function SummaryTile({
   const good = change === null || change === 0 ? null : lowerIsBetter ? change < 0 : change > 0;
   return (
     <Card className="p-5">
-      <p className="text-sm font-medium text-stone-500 dark:text-stone-400">{label}</p>
+      <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold tracking-tight tabular">{formatMoney(value)}</p>
-      <p className="mt-1 flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
+      <p className="mt-1 flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
         {change === null ? (
           `Nothing to compare with ${prevName}`
         ) : (
@@ -307,7 +307,7 @@ function SummaryTile({
             <span
               className={cn(
                 'font-medium',
-                good === null ? 'text-stone-600 dark:text-stone-300' : good ? 'text-brand-700 dark:text-brand-400' : 'text-rose-600 dark:text-rose-400',
+                good === null ? 'text-zinc-600 dark:text-zinc-300' : good ? 'text-brand-700 dark:text-brand-400' : 'text-rose-600 dark:text-rose-400',
               )}
             >
               {change > 0 ? '+' : ''}
@@ -335,17 +335,17 @@ function WeeklyBreakdown({ days, weekStartsOn }: { days: ReturnType<typeof daily
   }
   const max = Math.max(...weeks.map((w) => w.expense), 1);
   return (
-    <div className="border-t border-stone-100 px-5 py-4 dark:border-stone-800">
+    <div className="border-t border-zinc-950/[0.05] px-5 py-4 dark:border-white/[0.06]">
       <h3 className="mb-3 text-sm font-semibold">Week by week</h3>
       <ul className="space-y-2">
         {weeks.map((w) => (
           <li key={w.start} className="flex items-center gap-3 text-sm">
-            <span className="w-28 shrink-0 text-stone-500 tabular dark:text-stone-400">
+            <span className="w-28 shrink-0 text-zinc-500 tabular dark:text-zinc-400">
               {formatDayMonth(w.start)}
               {w.start !== w.end && `–${parseISODate(w.end).getDate()}`}
             </span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
-              <div className="h-full rounded-full bg-stone-800 dark:bg-stone-300" style={{ width: `${(w.expense / max) * 100}%` }} />
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+              <div className="h-full rounded-full bg-zinc-800 dark:bg-zinc-300" style={{ width: `${(w.expense / max) * 100}%` }} />
             </div>
             <span className="w-24 text-right font-medium tabular">{formatMoney(w.expense)}</span>
           </li>
@@ -366,7 +366,7 @@ function CategoryTable({
   categories: Map<string, Category>;
   total: number;
 }) {
-  if (rows.length === 0) return <p className="px-5 pt-3 pb-5 text-sm text-stone-500">No expenses in this period.</p>;
+  if (rows.length === 0) return <p className="px-5 pt-3 pb-5 text-sm text-zinc-500">No expenses in this period.</p>;
   const slices = rows.map((r) => {
     const c = categories.get(r.categoryId);
     return { id: r.categoryId, name: c?.name ?? 'Unknown', value: r.total, color: paletteFor(c?.color ?? 'stone').hex };
@@ -376,7 +376,7 @@ function CategoryTable({
       <div className="relative mx-auto max-w-[220px]">
         <CategoryDonut slices={slices} height={200} />
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xs text-stone-500">Total</span>
+          <span className="text-xs text-zinc-500">Total</span>
           <span className="text-lg font-semibold tabular">{formatMoney(total, { compact: true })}</span>
         </div>
       </div>
@@ -394,21 +394,21 @@ function CategoryTable({
             const c = categories.get(r.categoryId);
             const change = percentChange(r.total, previous.get(r.categoryId) ?? 0);
             return (
-              <tr key={r.categoryId} className="border-t border-stone-100 first:border-0 dark:border-stone-800">
+              <tr key={r.categoryId} className="border-t border-zinc-950/[0.05] first:border-0 dark:border-white/[0.06]">
                 <td className="py-2.5 pr-2">
                   <span className="flex items-center gap-2.5">
                     <span className="size-2.5 shrink-0 rounded-full" style={{ background: paletteFor(c?.color ?? 'stone').hex }} aria-hidden />
                     <span className="truncate font-medium">{c?.name ?? 'Unknown'}</span>
-                    <span className="text-xs text-stone-400">×{r.count}</span>
+                    <span className="text-xs text-zinc-400">×{r.count}</span>
                   </span>
                 </td>
                 <td className="py-2.5 text-right font-semibold whitespace-nowrap tabular">{formatMoney(r.total)}</td>
-                <td className="w-12 py-2.5 text-right text-xs text-stone-400 tabular">{Math.round(r.share * 100)}%</td>
+                <td className="w-12 py-2.5 text-right text-xs text-zinc-400 tabular">{Math.round(r.share * 100)}%</td>
                 <td
                   className={cn(
                     'w-14 py-2.5 text-right text-xs tabular',
                     change === null || change === 0
-                      ? 'text-stone-400'
+                      ? 'text-zinc-400'
                       : change > 0
                         ? 'text-rose-600 dark:text-rose-400'
                         : 'text-brand-700 dark:text-brand-400',
@@ -427,10 +427,10 @@ function CategoryTable({
 
 function TrendTable({ trend }: { trend: ReturnType<typeof monthlyTotals> }) {
   return (
-    <div className="overflow-x-auto border-t border-stone-100 dark:border-stone-800">
+    <div className="overflow-x-auto border-t border-zinc-950/[0.05] dark:border-white/[0.06]">
       <table className="w-full min-w-[480px] text-sm">
         <thead>
-          <tr className="text-left text-xs text-stone-500 dark:text-stone-400">
+          <tr className="text-left text-xs text-zinc-500 dark:text-zinc-400">
             <th className="px-5 py-2.5 font-medium">Month</th>
             <th className="px-2 py-2.5 text-right font-medium">Income</th>
             <th className="px-2 py-2.5 text-right font-medium">Expenses</th>
@@ -439,7 +439,7 @@ function TrendTable({ trend }: { trend: ReturnType<typeof monthlyTotals> }) {
         </thead>
         <tbody>
           {[...trend].reverse().map((m) => (
-            <tr key={m.month} className="border-t border-stone-100 dark:border-stone-800">
+            <tr key={m.month} className="border-t border-zinc-950/[0.05] dark:border-white/[0.06]">
               <td className="px-5 py-2.5 font-medium">{formatMonthLong(m.month)}</td>
               <td className="px-2 py-2.5 text-right text-brand-700 tabular dark:text-brand-400">{formatMoney(m.income)}</td>
               <td className="px-2 py-2.5 text-right tabular">{formatMoney(m.expense)}</td>

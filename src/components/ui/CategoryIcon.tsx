@@ -91,7 +91,7 @@ export function CategoryIcon({
   const box = size === 'sm' ? 'size-8 rounded-lg' : size === 'lg' ? 'size-11 rounded-2xl' : 'size-10 rounded-xl';
   const icon = size === 'sm' ? 'size-4' : 'size-[18px]';
   return (
-    <span className={cn('inline-flex shrink-0 items-center justify-center', box, tile, className)} aria-hidden>
+    <span className={cn('inline-flex shrink-0 items-center justify-center ring-1 ring-inset ring-black/[0.03] dark:ring-white/[0.04]', box, tile, className)} aria-hidden>
       <Icon className={icon} strokeWidth={2} />
     </span>
   );

@@ -76,10 +76,10 @@ export function DataManagement() {
           <>
             <p>
               The backup{when && !Number.isNaN(when.getTime()) ? ` from ${when.toLocaleString('en-IN')}` : ''} contains{' '}
-              <strong className="font-semibold text-stone-900 dark:text-stone-100">{describeSummary(parsed.summary)}</strong>.
+              <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{describeSummary(parsed.summary)}</strong>.
             </p>
             <p className="mt-2">
-              It will <strong className="font-semibold text-stone-900 dark:text-stone-100">replace everything</strong> currently in the app
+              It will <strong className="font-semibold text-zinc-900 dark:text-zinc-100">replace everything</strong> currently in the app
               {count ? ` (${count} transactions)` : ''}. Export a backup of the current data first if you might need it.
             </p>
           </>
@@ -144,10 +144,10 @@ export function DataManagement() {
             </div>
           </div>
 
-          <p className="text-sm text-stone-500 dark:text-stone-400">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {last ? (
               <>
-                Last backup <strong className="font-medium text-stone-800 dark:text-stone-200">{formatDistanceToNow(last, { addSuffix: true })}</strong>.
+                Last backup <strong className="font-medium text-zinc-800 dark:text-zinc-200">{formatDistanceToNow(last, { addSuffix: true })}</strong>.
               </>
             ) : (
               'You have not exported a backup yet.'
@@ -201,10 +201,10 @@ export function DataManagement() {
         </div>
       </Card>
 
-      <Card className="border-rose-200 dark:border-rose-500/20">
+      <Card className="border-rose-500/25!">
         <CardHeader title="Danger zone" />
         <div className="flex flex-col gap-3 px-5 pt-3 pb-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-stone-500 dark:text-stone-400">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Delete every record stored by Montra in this browser and start fresh.
           </p>
           <Button variant="danger" icon={<Trash2 className="size-4" />} loading={busy === 'clear'} onClick={() => void clearEverything()}>
@@ -218,12 +218,12 @@ export function DataManagement() {
 
 function ActionTile({ icon, title, text, button }: { icon: React.ReactNode; title: string; text: string; button: React.ReactNode }) {
   return (
-    <div className="flex flex-col rounded-xl border border-stone-200 p-4 dark:border-stone-800">
-      <div className="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+    <div className="flex flex-col rounded-xl border border-zinc-950/[0.08] p-4 dark:border-white/[0.06]">
+      <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
         {icon}
-        <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">{title}</p>
+        <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</p>
       </div>
-      <p className="mt-1.5 mb-4 flex-1 text-sm text-stone-500 dark:text-stone-400">{text}</p>
+      <p className="mt-1.5 mb-4 flex-1 text-sm text-zinc-500 dark:text-zinc-400">{text}</p>
       <div>{button}</div>
     </div>
   );
@@ -255,12 +255,12 @@ function StorageTile() {
   }
 
   return (
-    <div className="flex flex-col rounded-xl border border-stone-200 p-4 dark:border-stone-800">
-      <div className="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+    <div className="flex flex-col rounded-xl border border-zinc-950/[0.08] p-4 dark:border-white/[0.06]">
+      <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
         <HardDrive className="size-5" />
-        <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">Storage</p>
+        <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Storage</p>
       </div>
-      <p className="mt-1.5 mb-4 flex-1 text-sm text-stone-500 dark:text-stone-400">
+      <p className="mt-1.5 mb-4 flex-1 text-sm text-zinc-500 dark:text-zinc-400">
         {!supported
           ? 'This browser does not report storage status.'
           : persisted
