@@ -22,6 +22,9 @@ export default function DailyBarChart({ days, today, height = 200 }: { days: Day
         />
         <YAxis
           tickFormatter={(v: number) => formatMoney(v, { compact: true })}
+          // Whole rupees, and at least a ₹100 scale so empty charts don't show ₹0.01 ticks.
+          allowDecimals={false}
+          domain={[0, (dataMax: number) => Math.max(dataMax, 10_000)]}
           tick={{ fill: 'var(--chart-muted)', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
