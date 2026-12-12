@@ -21,7 +21,7 @@ npm run preview    # serve dist/ locally (service worker active)
 `dist/` is a fully static site with a relative base path and hash routing, so it works from any static host or sub-folder without rewrites:
 
 - **Netlify / Cloudflare Pages** — build command `npm run build`, publish directory `dist`. `public/_headers` adds a strict Content-Security-Policy and cache headers.
-- **GitHub Pages** — publish the contents of `dist/` (e.g. with `actions/deploy-pages`). Add the CSP via the `<meta>` tag the build already injects.
+- **GitHub Pages** — `.github/workflows/deploy.yml` tests, builds and deploys `dist/` on every push to `main` (Pages source: GitHub Actions). The CSP comes from the `<meta>` tag the build injects, since Pages cannot set headers.
 - Serve over **HTTPS** (or localhost): service workers, install prompts and persistent storage require a secure context.
 
 ## Features
