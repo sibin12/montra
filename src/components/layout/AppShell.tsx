@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import {
   ChartPie,
+  Download,
   FlaskConical,
   LayoutDashboard,
   Lock,
@@ -15,6 +16,7 @@ import { href, useRoute, type RoutePath } from '@/hooks/useRoute';
 import { exitDemo, isDemoMode } from '@/db/database';
 import { useTransactionEditor } from '@/features/transactions/TransactionEditor';
 import { MontraLogo } from '@/components/brand/MontraMark';
+import { useInstall } from '@/hooks/useInstall';
 import { cn } from '@/components/ui/cn';
 
 interface NavItem {
@@ -148,10 +150,12 @@ function Sidebar({ path, onAdd }: { path: RoutePath; onAdd: () => void }) {
         })}
       </nav>
 
+      <SidebarInstall />
+
       <a
         href={href('/privacy')}
         aria-current={path === '/privacy' ? 'page' : undefined}
-        className="mt-auto flex items-start gap-3 rounded-2xl border border-zinc-950/[0.06] bg-white/60 p-3.5 text-xs leading-relaxed text-zinc-500 transition-colors hover:bg-white/90 hover:text-zinc-700 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200"
+        className="mt-3 flex items-start gap-3 rounded-2xl border border-zinc-950/[0.06] bg-white/60 p-3.5 text-xs leading-relaxed text-zinc-500 transition-colors hover:bg-white/90 hover:text-zinc-700 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200"
       >
         <span className="bg-brand-gradient mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg text-white">
           <Lock className="size-3.5" aria-hidden />
@@ -165,6 +169,38 @@ function Sidebar({ path, onAdd }: { path: RoutePath; onAdd: () => void }) {
   );
 }
 
+/** Sidebar entry for installing the app; hidden once installed. */
+function SidebarInstall() {
+  const install = useInstall();
+  if (install.status === 'installed') return <div className="mt-auto" />;
+  return (
+    <button
+      type="button"
+      onClick={install.open}
+      className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium text-zinc-500 transition-colors hover:bg-zinc-950/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100"
+    >
+      <Download className="size-[18px] text-zinc-400" aria-hidden />
+      Install app
+    </button>
+  );
+}
+
+/** Compact install button for the phone header; hidden once installed. */
+function HeaderInstall() {
+  const install = useInstall();
+  if (install.status === 'installed') return null;
+  return (
+    <button
+      type="button"
+      onClick={install.open}
+      className="bg-brand-gradient mr-1 flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white shadow-glow active:scale-95"
+    >
+      <Download className="size-3.5" strokeWidth={2.5} aria-hidden />
+      Install
+    </button>
+  );
+}
+
 function MobileHeader({ path }: { path: RoutePath }) {
   return (
     <header className="glass pt-safe sticky top-0 z-30 border-b border-zinc-950/[0.05] lg:hidden dark:border-white/[0.06]">
@@ -173,6 +209,7 @@ function MobileHeader({ path }: { path: RoutePath }) {
           <MontraLogo />
         </a>
         <div className="flex items-center gap-1">
+          <HeaderInstall />
           <a
             href={href('/privacy')}
             aria-label="Privacy"

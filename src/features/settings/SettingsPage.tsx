@@ -1,4 +1,4 @@
-import { FlaskConical, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { CircleCheck, Download, FlaskConical, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
 import type { ThemePreference } from '@/types';
 import { useSettings } from '@/hooks/useData';
 import { href } from '@/hooks/useRoute';
@@ -10,6 +10,8 @@ import { Segmented } from '@/components/ui/Segmented';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { cn } from '@/components/ui/cn';
 import { CategoryManager } from './CategoryManager';
+import { useInstall } from '@/hooks/useInstall';
+import { MontraMark } from '@/components/brand/MontraMark';
 import { DataManagement } from './DataManagement';
 
 const THEMES: Array<{ value: ThemePreference; label: string; icon: typeof Sun }> = [
@@ -82,6 +84,8 @@ export function SettingsPage() {
           </div>
         </Card>
 
+        <InstallCard />
+
         <CategoryManager />
 
         <DataManagement />
@@ -130,5 +134,32 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
       </div>
       {children}
     </div>
+  );
+}
+
+function InstallCard() {
+  const install = useInstall();
+  const installed = install.status === 'installed';
+  return (
+    <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+      <MontraMark className="size-12 rounded-[14px] shadow-soft" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] font-semibold">{installed ? 'Montra is installed' : 'Install Montra on this device'}</p>
+        <p className="mt-0.5 text-[13px] text-zinc-500 dark:text-zinc-400">
+          {installed
+            ? 'You’re using the installed app. It works offline and opens from your home screen.'
+            : 'Add it to your home screen: full-screen, offline, and safer from browser data clean-ups.'}
+        </p>
+      </div>
+      {installed ? (
+        <span className="flex items-center gap-1.5 text-sm font-medium text-brand-700 dark:text-brand-400">
+          <CircleCheck className="size-4" aria-hidden /> Installed
+        </span>
+      ) : (
+        <Button variant="brand" icon={<Download className="size-4" />} onClick={install.open}>
+          {install.status === 'prompt' ? 'Install app' : 'How to install'}
+        </Button>
+      )}
+    </Card>
   );
 }

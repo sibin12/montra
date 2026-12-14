@@ -57,6 +57,7 @@ export default defineConfig({
         name: 'Montra',
         short_name: 'Montra',
         description: 'Your money. Your space. Track income, expenses and budgets privately — no account, no cloud, your data stays on this device.',
+        id: './',
         start_url: './',
         scope: './',
         display: 'standalone',

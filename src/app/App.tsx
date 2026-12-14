@@ -3,6 +3,7 @@ import { useRoute } from '@/hooks/useRoute';
 import { useSettings } from '@/hooks/useData';
 import { useApplyTheme } from '@/hooks/useTheme';
 import { MonthProvider } from '@/hooks/useMonth';
+import { InstallProvider } from '@/hooks/useInstall';
 import { ensureDefaults } from '@/db/repository';
 import { seedDemoIfNeeded } from '@/services/demoData';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -67,6 +68,7 @@ export function App() {
   return (
     <ToastProvider>
       <ConfirmProvider>
+        <InstallProvider>
         <MonthProvider>
           <TransactionEditorProvider>
             {status === 'ready' && <ThemeSync />}
@@ -74,6 +76,7 @@ export function App() {
             <AppShell>{status === 'ready' ? <Page /> : null}</AppShell>
           </TransactionEditorProvider>
         </MonthProvider>
+        </InstallProvider>
       </ConfirmProvider>
     </ToastProvider>
   );
